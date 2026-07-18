@@ -1,0 +1,32 @@
+{
+    "name": "hermes-platform",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Hackathon management platform — React + FastAPI + PostgreSQL + Redis",
+    "scripts": {
+        "dev": "run-p dev:frontend dev:backend",
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev:backend": "cd backend && uvicorn app.main:app --reload --port 8000",
+        "setup": "npm run setup:frontend && npm run setup:backend && npm run setup:shared",
+        "setup:frontend": "cd frontend && npm install",
+        "setup:shared": "cd shared && npm install",
+        "build": "cd frontend && npm run build",
+        "db:migrate": "cd backend && alembic upgrade head",
+        "db:revision": "cd backend && alembic revision --autogenerate -m \"$1\"",
+        "lint": "run-p lint:frontend lint:backend lint:shared",
+        "lint:fix": "run-p lint:fix:frontend lint:fix:backend lint:fix:shared",
+        "lint:frontend": "cd frontend && eslint ./src",
+        "lint:fix:frontend": "cd frontend && eslint ./src --fix",
+        "lint:shared": "cd shared && eslint ./src",
+        "lint:fix:shared": "cd shared && eslint ./src --fix",
+        "lint:backend": "cd backend && ruff check . && mypy .",
+        "lint:fix:backend": "cd backend && ruff check --fix .",
+        "format": "prettier --write \"frontend/src/**/*.{ts,tsx}\" \"shared/src/**/*.ts\"",
+        "format:backend": "cd backend && ruff format .",
+        "start": "npm run dev"
+    },
+    "devDependencies": {
+        "npm-run-all": "^4.1.5",
+        "prettier": "^3.2.0"
+    }
+}

@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+    postgres:
+        image: postgres:16
+        container_name: hermes_postgres
+        environment:
+            POSTGRES_USER: hermes_user
+            POSTGRES_PASSWORD: hermes_pass
+            POSTGRES_DB: hermes_db
+        ports:
+            - 5432:5432
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+        restart: unless-stopped
+
+    redis:
+        image: redis:7-alpine
+        container_name: hermes_redis
+        ports:
+            - 6379:6379
+        restart: unless-stopped
+
+volumes:
+    pgdata:
